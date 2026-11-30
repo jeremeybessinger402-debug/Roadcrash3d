@@ -1,52 +1,48 @@
 
-name: RoadCrash Android APK
+
+name: Build RoadCrash Android APK
 
 on:
   workflow_dispatch:
 
 jobs:
   build:
-    name: Build RoadCrash APK
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get project files
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Node.js
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Install Java
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
-      - name: Install Capacitor
+      - name: Install dependencies
         run: npm install
 
-      - name: Create Android project
+      - name: Add Android platform
         run: |
           if [ ! -d android ]; then
             npx cap add android
           fi
 
-      - name: Sync Android project
+      - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Build APK
+      - name: Build debug APK
         working-directory: android
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+        run: chmod +x gradlew && ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: RoadCrash-3D-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-
-
