@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#090d1b;--panel:#11182b;--panel2:#151e35;--line:#293450;--text:#edf2ff;--muted:#a2afcb;--purple:#9b7bff;--cyan:#59d9f7}
+*{box-sizing:border-box}body{margin:0;color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 78% 12%,#30255f 0,transparent 33%),radial-gradient(ellipse at 15% 65%,#12374b 0,transparent 34%),linear-gradient(135deg,#080b17,#10172b 60%,#090d1b);min-height:100vh}
+.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}.side{border-right:1px solid var(--line);background:#0a1020d9;padding:24px 15px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.3px}.logo{width:35px;height:35px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#0b1020;font-weight:900}.nav{display:grid;gap:7px}.nav button{border:0;color:var(--muted);background:transparent;padding:12px 13px;border-radius:12px;text-align:left;font:inherit;cursor:pointer}.nav button.active,.nav button:hover{background:#242849;color:white}.nav button span{display:inline-block;width:27px}.side-note{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--muted);font-size:12px}.main{padding:26px clamp(18px,4vw,54px) 45px;max-width:1450px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}.crumb{color:var(--muted);font-size:13px}.status{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:#b7f4d5;font-size:12px}.hero{border:1px solid #39426b;border-radius:24px;padding:clamp(23px,4vw,42px);background:linear-gradient(115deg,#211d45eF,#122a3ae8),radial-gradient(circle at 85% 10%,#7156c7,transparent 35%);box-shadow:0 20px 70px #0004;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;border:1px solid #9c8aff55;right:-60px;top:-95px;box-shadow:0 0 0 30px #9c8aff0b,0 0 0 65px #9c8aff0a}.eyebrow{color:#b8c8ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}.hero h1{font-size:clamp(29px,4vw,43px);line-height:1.08;margin:12px 0}.hero p{color:#c1cce5;max-width:580px;margin:0 0 22px}.search{display:flex;gap:9px;max-width:720px;position:relative;z-index:1}.search input{min-width:0;flex:1;background:#080d1bd9;border:1px solid #414a6d;border-radius:13px;padding:14px 16px;color:white;font:inherit;outline:none}.search input:focus{border-color:var(--purple)}.search button,.primary{border:0;border-radius:13px;padding:13px 17px;background:linear-gradient(120deg,var(--purple),#65d8f1);color:#0b1020;font-weight:800;cursor:pointer}.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 13px}.section-head h2{font-size:17px;margin:0}.section-head small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.tile{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#151e34eF,#0e1527);padding:19px;text-align:left;color:var(--text);cursor:pointer;min-height:116px;transition:.15s}.tile:hover{transform:translateY(-2px);border-color:#8274d6}.tile .ico{font-size:23px;margin-bottom:13px}.tile strong{display:block;margin-bottom:4px}.tile small{color:var(--muted)}.note{color:var(--muted);font-size:12px;margin-top:24px}.page{display:none}.page.active{display:block}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.pill{display:inline-block;background:#242849;color:#d8d4ff;border-radius:99px;padding:4px 9px;font-size:11px;margin-top:8px}a{color:#c8c1ff}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.side{padding:13px;position:sticky;top:0;z-index:3;border-right:0;border-bottom:1px solid var(--line);gap:10px}.brand{font-size:16px}.logo{width:30px;height:30px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 10px}.nav button span{width:auto;margin-right:6px}.side-note{display:none}.main{padding:19px 14px 30px}.top{margin-bottom:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.list{grid-template-columns:1fr}.hero{border-radius:18px}.search{flex-direction:column}.search button{width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+<div class="brand"><div class="logo">N</div><div>Nova <span style="color:var(--cyan)">Browser</span></div></div>
+<nav class="nav" aria-label="Main navigation">
+<button class="active" data-page="home"><span>⌂</span>Home</button>
+<button data-page="proxy"><span>◈</span>Proxy</button>
+<button data-page="games"><span>▣</span>Games</button>
+<button data-page="apps"><span>▦</span>Apps</button>
+<button data-page="bookmarks"><span>☆</span>Bookmarks</button>
+</nav>
+<div class="side-note">YOUR SPACE, YOUR SHORTCUTS<br><br>Search with DuckDuckGo and open your favorite sites from one dashboard.</div>
+</aside>
+<main class="main">
+<div class="top"><div><div class="crumb">NOVA / <strong id="crumb">HOME</strong></div></div><div class="status">● Dashboard ready</div></div>
+<section id="home" class="page active">
+<div class="hero"><div class="eyebrow">Your web, your way</div><h1>Welcome to Nova.</h1><p>A clean launchpad for searching, games, and web apps — wrapped in a midnight neon theme.</p>
+<form class="search" id="searchForm"><input id="query" aria-label="Search or enter a URL" placeholder="Search DuckDuckGo or enter a website…" autocomplete="off"><button type="submit">Search ↗</button></form></div>
+<div class="section-head"><h2>Quick launch</h2><small>Your essentials</small></div>
+<div class="grid">
+<button class="tile" data-go="https://duckduckgo.com/"><div class="ico">🔎</div><strong>DuckDuckGo</strong><small>Private web search</small></button>
+<button class="tile" data-page="proxy"><div class="ico">◈</div><strong>Proxy</strong><small>Proxy service settings</small></button>
+<button class="tile" data-page="games"><div class="ico">🎮</div><strong>Games</strong><small>Open browser games</small></button>
+<button class="tile" data-page="apps"><div class="ico">▦</div><strong>Apps</strong><small>Your web app shortcuts</small></button>
+<button class="tile" data-go="https://nowgg.fun/"><div class="ico">🕹️</div><strong>NowGG.fun</strong><small>Open gaming site</small></button>
+<button class="tile" data-page="bookmarks"><div class="ico">☆</div><strong>Bookmarks</strong><small>Saved shortcuts</small></button>
+</div>
+</section>
+<section id="proxy" class="page"><div class="hero"><div class="eyebrow">Connection tools</div><h1>Proxy</h1><p>Open an authorized proxy service in a new tab, or use the normal address bar in Chrome. This dashboard does not itself route traffic through a proxy.</p></div><div class="section-head"><h2>Proxy service</h2></div><div class="grid"><button class="tile" data-go="https://www.privoxy.org/"><div class="ico">🔐</div><strong>Privoxy project</strong><small>Learn about proxy software</small></button><button class="tile" data-go="https://duckduckgo.com/"><div class="ico">🔎</div><strong>DuckDuckGo</strong><small>Search the web</small></button></div></section>
+<section id="games" class="page"><div class="hero"><div class="eyebrow">Play zone</div><h1>Games</h1><p>Launch web games that are available to you. Some sites may be unavailable on managed networks.</p></div><div class="section-head"><h2>Game destinations</h2></div><div class="grid"><button class="tile" data-go="https://nowgg.fun/"><div class="ico">🕹️</div><strong>NowGG.fun</strong><small>Open gaming website</small></button><button class="tile" data-go="https://www.crazygames.com/"><div class="ico">🎮</div><strong>CrazyGames</strong><small>Browser games</small></button><button class="tile" data-go="https://poki.com/"><div class="ico">🧩</div><strong>Poki</strong><small>Online games</small></button></div></section>
+<section id="apps" class="page"><div class="hero"><div class="eyebrow">Your launchpad</div><h1>Apps</h1><p>Open web apps in a new tab. External sites open directly; this page does not force them through a proxy.</p></div><div class="section-head"><h2>Apps & sites</h2></div><div class="grid"><button class="tile" data-go="https://nowgg.fun/"><div class="ico">🕹️</div><strong>NowGG.fun</strong><small>Games and apps</small></button><button class="tile" data-go="https://docs.google.com/"><div class="ico">📄</div><strong>Google Docs</strong><small>Documents</small></button><button class="tile" data-go="https://www.youtube.com/"><div class="ico">▶️</div><strong>YouTube</strong><small>Video</small></button><button class="tile" data-go="https://open.spotify.com/"><div class="ico">♫</div><strong>Spotify Web</strong><small>Music</small></button><button class="tile" data-go="https://calendar.google.com/"><div class="ico">📅</div><strong>Calendar</strong><small>Schedule</small></button><button class="tile" data-go="https://duckduckgo.com/"><div class="ico">🔎</div><strong>DuckDuckGo</strong><small>Search</small></button></div></section>
+<section id="bookmarks" class="page"><div class="hero"><div class="eyebrow">Saved places</div><h1>Bookmarks</h1><p>Use these starter shortcuts or add your own bookmarks in Chrome.</p></div><div class="section-head"><h2>Starter bookmarks</h2></div><div class="grid"><button class="tile" data-go="https://duckduckgo.com/"><div class="ico">🔎</div><strong>DuckDuckGo</strong><small>Search</small></button><button class="tile" data-go="https://nowgg.fun/"><div class="ico">🕹️</div><strong>NowGG.fun</strong><small>Games</small></button></div></section>
+<div class="note">Nova Browser is a website dashboard, not a standalone browser. It cannot guarantee access to blocked sites or change Chrome's tab identity. External links open in a new tab.</div>
+</main></div>
+<script>
+const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('[data-page]')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=id.toUpperCase();history.replaceState(null,'','#'+id)}
+nav.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>window.open(b.dataset.go,'_blank','noopener,noreferrer')));
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();let q=document.getElementById('query').value.trim();if(!q)return;let url=/^https?:\/\//i.test(q)?q:/^[\w-]+(\.[\w-]+)+([/?#].*)?$/i.test(q)?'https://'+q:'https://duckduckgo.com/?q='+encodeURIComponent(q);window.open(url,'_blank','noopener,noreferrer')});
+if(location.hash&&document.getElementById(location.hash.slice(1)))showPage(location.hash.slice(1));
+</script>
+</body></html>
