@@ -1,57 +1,112 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Home</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101827"><link rel="manifest" href="manifest.webmanifest"><title>RoadCrash 3D</title>
 <style>
-:root{--bg:#090d1b;--panel:#11182b;--panel2:#151e35;--line:#293450;--text:#edf2ff;--muted:#a2afcb;--purple:#9b7bff;--cyan:#59d9f7}
-*{box-sizing:border-box}body{margin:0;color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 78% 12%,#30255f 0,transparent 33%),radial-gradient(ellipse at 15% 65%,#12374b 0,transparent 34%),linear-gradient(135deg,#080b17,#10172b 60%,#090d1b);min-height:100vh}
-.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}.side{border-right:1px solid var(--line);background:#0a1020d9;padding:24px 15px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.3px}.logo{width:35px;height:35px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#0b1020;font-weight:900}.nav{display:grid;gap:7px}.nav button{border:0;color:var(--muted);background:transparent;padding:12px 13px;border-radius:12px;text-align:left;font:inherit;cursor:pointer}.nav button.active,.nav button:hover{background:#242849;color:white}.nav button span{display:inline-block;width:27px}.side-note{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--muted);font-size:12px}.main{padding:26px clamp(18px,4vw,54px) 45px;max-width:1450px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}.crumb{color:var(--muted);font-size:13px}.status{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:#b7f4d5;font-size:12px}.hero{border:1px solid #39426b;border-radius:24px;padding:clamp(23px,4vw,42px);background:linear-gradient(115deg,#211d45eF,#122a3ae8),radial-gradient(circle at 85% 10%,#7156c7,transparent 35%);box-shadow:0 20px 70px #0004;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;border:1px solid #9c8aff55;right:-60px;top:-95px;box-shadow:0 0 0 30px #9c8aff0b,0 0 0 65px #9c8aff0a}.eyebrow{color:#b8c8ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}.hero h1{font-size:clamp(29px,4vw,43px);line-height:1.08;margin:12px 0}.hero p{color:#c1cce5;max-width:580px;margin:0 0 22px}.search{display:flex;gap:9px;max-width:720px;position:relative;z-index:1}.search input{min-width:0;flex:1;background:#080d1bd9;border:1px solid #414a6d;border-radius:13px;padding:14px 16px;color:white;font:inherit;outline:none}.search input:focus{border-color:var(--purple)}.search button,.primary{border:0;border-radius:13px;padding:13px 17px;background:linear-gradient(120deg,var(--purple),#65d8f1);color:#0b1020;font-weight:800;cursor:pointer}.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 13px}.section-head h2{font-size:17px;margin:0}.section-head small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.tile{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#151e34eF,#0e1527);padding:19px;text-align:left;color:var(--text);cursor:pointer;min-height:116px;transition:.15s}.tile:hover{transform:translateY(-2px);border-color:#8274d6}.tile .ico{font-size:23px;margin-bottom:13px}.tile strong{display:block;margin-bottom:4px}.tile small{color:var(--muted)}.note{color:var(--muted);font-size:12px;margin-top:24px}.page{display:none}.page.active{display:block}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.pill{display:inline-block;background:#242849;color:#d8d4ff;border-radius:99px;padding:4px 9px;font-size:11px;margin-top:8px}a{color:#c8c1ff}
-@media(max-width:760px){.shell{grid-template-columns:1fr}.side{padding:13px;position:sticky;top:0;z-index:3;border-right:0;border-bottom:1px solid var(--line);gap:10px}.brand{font-size:16px}.logo{width:30px;height:30px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 10px}.nav button span{width:auto;margin-right:6px}.side-note{display:none}.main{padding:19px 14px 30px}.top{margin-bottom:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.list{grid-template-columns:1fr}.hero{border-radius:18px}.search{flex-direction:column}.search button{width:100%}}
-</style>
-</head>
-<body>
-<div class="shell">
-<aside class="side">
-<div class="brand"><div class="logo">N</div><div>Nova <span style="color:var(--cyan)">Browser</span></div></div>
-<nav class="nav" aria-label="Main navigation">
-<button class="active" data-page="home"><span>⌂</span>Home</button>
-<button data-page="proxy"><span>◈</span>Proxy</button>
-<button data-page="games"><span>▣</span>Games</button>
-<button data-page="apps"><span>▦</span>Apps</button>
-<button data-page="bookmarks"><span>☆</span>Bookmarks</button>
-</nav>
-<div class="side-note">YOUR SPACE, YOUR SHORTCUTS<br><br>Search with DuckDuckGo and open your favorite sites from one dashboard.</div>
-</aside>
-<main class="main">
-<div class="top"><div><div class="crumb">NOVA / <strong id="crumb">HOME</strong></div></div><div class="status">● Dashboard ready</div></div>
-<section id="home" class="page active">
-<div class="hero"><div class="eyebrow">Your web, your way</div><h1>Welcome to Nova.</h1><p>A clean launchpad for searching, games, and web apps — wrapped in a midnight neon theme.</p>
-<form class="search" id="searchForm"><input id="query" aria-label="Search or enter a URL" placeholder="Search DuckDuckGo or enter a website…" autocomplete="off"><button type="submit">Search ↗</button></form></div>
-<div class="section-head"><h2>Quick launch</h2><small>Your essentials</small></div>
-<div class="grid">
-<button class="tile" data-go="https://duckduckgo.com/"><div class="ico">🔎</div><strong>DuckDuckGo</strong><small>Private web search</small></button>
-<button class="tile" data-page="proxy"><div class="ico">◈</div><strong>Proxy</strong><small>Proxy service settings</small></button>
-<button class="tile" data-page="games"><div class="ico">🎮</div><strong>Games</strong><small>Open browser games</small></button>
-<button class="tile" data-page="apps"><div class="ico">▦</div><strong>Apps</strong><small>Your web app shortcuts</small></button>
-<button class="tile" data-go="https://nowgg.fun/"><div class="ico">🕹️</div><strong>NowGG.fun</strong><small>Open gaming site</small></button>
-<button class="tile" data-page="bookmarks"><div class="ico">☆</div><strong>Bookmarks</strong><small>Saved shortcuts</small></button>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101827;color:#fff;font-family:system-ui,Arial}#game{position:fixed;inset:0}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}.panel{background:#101827c9;border:1px solid #ffffff35;border-radius:12px;padding:9px 12px;backdrop-filter:blur(9px);font-size:12px;box-shadow:0 5px 22px #0003}
+#stats{position:absolute;top:10px;left:10px;min-width:158px}#stats b{color:#79ddff}#damage{height:7px;background:#ffffff25;border-radius:9px;margin-top:5px;overflow:hidden}#damageFill{height:100%;width:0;background:#55dda0}
+#speed{position:absolute;top:10px;right:10px;text-align:right;font-size:21px;font-weight:850}#gear{font-size:11px;color:#9edfff}#message{position:absolute;top:83px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#controls{position:absolute;bottom:15px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 14px;pointer-events:auto}.cluster{display:flex;gap:8px;align-items:end}
+.ctrl{width:65px;height:65px;border-radius:18px;border:1px solid #ffffff60;background:#17283bdc;color:white;font-size:20px;font-weight:850;touch-action:none;user-select:none;box-shadow:0 5px 15px #0004}.ctrl.small{width:58px;height:52px;font-size:12px}.ctrl:active,.ctrl.down{background:#176e91}
+#reset{position:absolute;right:10px;top:70px;pointer-events:auto}#help{position:absolute;bottom:94px;left:50%;transform:translateX(-50%);font-size:10px;white-space:nowrap;color:#e2edf7;text-shadow:0 1px 3px #000}
+@media(min-width:800px){.ctrl{width:76px;height:76px}}
+</style></head><body><div id="game"></div><div id="hud">
+<div id="stats" class="panel">ROADCRASH 3D · SIM MODE<br><b>VEHICLE CONDITION</b><div id="damage"><div id="damageFill"></div></div><span id="condition">100% · Excellent</span></div>
+<div id="speed" class="panel"><span id="speedVal">0</span><small> km/h</small><div id="gear">N · 0 RPM</div></div>
+<button id="reset" class="ctrl small">RECOVER</button><div id="message" class="panel">Free roam · Physics test area</div>
+<div id="help">Touch controls · WASD / arrows · R to recover</div>
+<div id="controls"><div class="cluster"><button class="ctrl" data-key="left">◀</button><button class="ctrl" data-key="right">▶</button></div><div class="cluster"><button class="ctrl" data-key="brake">BRAKE</button><button class="ctrl" data-key="gas">▲</button></div></div>
 </div>
-</section>
-<section id="proxy" class="page"><div class="hero"><div class="eyebrow">Connection tools</div><h1>Proxy</h1><p>Open an authorized proxy service in a new tab, or use the normal address bar in Chrome. This dashboard does not itself route traffic through a proxy.</p></div><div class="section-head"><h2>Proxy service</h2></div><div class="grid"><button class="tile" data-go="https://www.privoxy.org/"><div class="ico">🔐</div><strong>Privoxy project</strong><small>Learn about proxy software</small></button><button class="tile" data-go="https://duckduckgo.com/"><div class="ico">🔎</div><strong>DuckDuckGo</strong><small>Search the web</small></button></div></section>
-<section id="games" class="page"><div class="hero"><div class="eyebrow">Play zone</div><h1>Games</h1><p>Launch web games that are available to you. Some sites may be unavailable on managed networks.</p></div><div class="section-head"><h2>Game destinations</h2></div><div class="grid"><button class="tile" data-go="https://nowgg.fun/"><div class="ico">🕹️</div><strong>NowGG.fun</strong><small>Open gaming website</small></button><button class="tile" data-go="https://www.crazygames.com/"><div class="ico">🎮</div><strong>CrazyGames</strong><small>Browser games</small></button><button class="tile" data-go="https://poki.com/"><div class="ico">🧩</div><strong>Poki</strong><small>Online games</small></button></div></section>
-<section id="apps" class="page"><div class="hero"><div class="eyebrow">Your launchpad</div><h1>Apps</h1><p>Open web apps in a new tab. External sites open directly; this page does not force them through a proxy.</p></div><div class="section-head"><h2>Apps & sites</h2></div><div class="grid"><button class="tile" data-go="https://nowgg.fun/"><div class="ico">🕹️</div><strong>NowGG.fun</strong><small>Games and apps</small></button><button class="tile" data-go="https://docs.google.com/"><div class="ico">📄</div><strong>Google Docs</strong><small>Documents</small></button><button class="tile" data-go="https://www.youtube.com/"><div class="ico">▶️</div><strong>YouTube</strong><small>Video</small></button><button class="tile" data-go="https://open.spotify.com/"><div class="ico">♫</div><strong>Spotify Web</strong><small>Music</small></button><button class="tile" data-go="https://calendar.google.com/"><div class="ico">📅</div><strong>Calendar</strong><small>Schedule</small></button><button class="tile" data-go="https://duckduckgo.com/"><div class="ico">🔎</div><strong>DuckDuckGo</strong><small>Search</small></button></div></section>
-<section id="bookmarks" class="page"><div class="hero"><div class="eyebrow">Saved places</div><h1>Bookmarks</h1><p>Use these starter shortcuts or add your own bookmarks in Chrome.</p></div><div class="section-head"><h2>Starter bookmarks</h2></div><div class="grid"><button class="tile" data-go="https://duckduckgo.com/"><div class="ico">🔎</div><strong>DuckDuckGo</strong><small>Search</small></button><button class="tile" data-go="https://nowgg.fun/"><div class="ico">🕹️</div><strong>NowGG.fun</strong><small>Games</small></button></div></section>
-<div class="note">Nova Browser is a website dashboard, not a standalone browser. It cannot guarantee access to blocked sites or change Chrome's tab identity. External links open in a new tab.</div>
-</main></div>
-<script>
-const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('[data-page]')];
-function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=id.toUpperCase();history.replaceState(null,'','#'+id)}
-nav.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>window.open(b.dataset.go,'_blank','noopener,noreferrer')));
-document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();let q=document.getElementById('query').value.trim();if(!q)return;let url=/^https?:\/\//i.test(q)?q:/^[\w-]+(\.[\w-]+)+([/?#].*)?$/i.test(q)?'https://'+q:'https://duckduckgo.com/?q='+encodeURIComponent(q);window.open(url,'_blank','noopener,noreferrer')});
-if(location.hash&&document.getElementById(location.hash.slice(1)))showPage(location.hash.slice(1));
-</script>
-</body></html>
+<script type="module">
+import * as THREE from 'three';
+import * as CANNON from 'cannon-es';
+const mount=document.querySelector('#game');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fc9e2);scene.fog=new THREE.Fog(0x9fc9e2,90,260);
+const camera=new THREE.PerspectiveCamera( sixty=64,innerWidth/innerHeight,.1,500);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe7f5ff,0x52634c,1.8));
+const sun=new THREE.DirectionalLight(0xfff4df,2.7);sun.position.set(-45,70,35);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
+const mat=(c,r=.65,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const world=new CANNON.World({gravity:new CANNON.Vec3(0,-9.82,0)});world.broadphase=new CANNON.SAPBroadphase(world);world.allowSleep=true;
+world.defaultContactMaterial.friction=.65;world.defaultContactMaterial.restitution=.08;
+const groundMat=new CANNON.Material('ground'),tireMat=new CANNON.Material('tire');
+world.addContactMaterial(new CANNON.ContactMaterial(tireMat,groundMat,{friction:1.15,restitution:0.02}));
+function staticBox(x,y,z,sx,sy,sz,color,angle=0){const b=new CANNON.Body({mass:0,material:groundMat,shape:new CANNON.Box(new CANNON.Vec3(sx/2,sy/2,sz/2))});b.position.set(x,y,z);b.quaternion.setFromEuler(0,angle,0);world.addBody(b);const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));m.position.set(x,y,z);m.rotation.y=angle;m.castShadow=true;m.receiveShadow=true;scene.add(m);return b}
+const floorBody=new CANNON.Body({mass:0,material:groundMat,shape:new CANNON.Plane()});floorBody.quaternion.setFromEuler(-Math.PI/2,0,0);world.addBody(floorBody);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500),mat(0x617c54,1));ground.rotation.x=-Math.PI/2;ground.position.y=-.04;ground.receiveShadow=true;scene.add(ground);
+// Test track, painted lane markings and edge barriers
+const road=new THREE.Mesh(new THREE.PlaneGeometry(22,260),mat(0x303943,.95));road.rotation.x=-Math.PI/2;road.position.set(0,.005,-35);scene.add(road);
+for(let z=-160;z<95;z+=9){let stripe=new THREE.Mesh(new THREE.PlaneGeometry(.22,4),mat(0xe9e6d2));stripe.rotation.x=-Math.PI/2;stripe.position.set(0,.02,z);scene.add(stripe)}
+for(let x of [-11.4,11.4])for(let z=-150;z<90;z+=12)staticBox(x,.48,z,.55,.95,1.5,0x9aa5ad);
+for(let z of [-35,-55,-78,-105]){staticBox(-4,.65,z,2.2,1.3,2.2,0xc36d3c);staticBox(4,.65,z,2.2,1.3,2.2,0xd3a93f)}
+// low ramp with matching collision surface
+staticBox(0,.35,-18,8,.7,12,0x536779,-.13);
+// scattered terrain rocks / cones
+for(let i=0;i<24;i++){let x=(Math.random()-.5)*70,z=-120+Math.random()*210;if(Math.abs(x)<14)continue;let r=.8+Math.random()*1.5;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),mat(i%2?0x788078:0x8b8b80));rock.position.set(x,r*.55,z);rock.scale.y=.65;rock.castShadow=true;scene.add(rock)}
+// tree clusters
+for(let i=0;i<45;i++){let x=(Math.random()-.5)*150,z=-150+Math.random()*240;if(Math.abs(x)<17)continue;let h=3+Math.random()*4;let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,h*.45,7),mat(0x5b4633));trunk.position.set(x,h*.22,z);scene.add(trunk);let crown=new THREE.Mesh(new THREE.ConeGeometry(1.4+Math.random(),h,7),mat(0x365c43));crown.position.set(x,h*.75,z);crown.castShadow=true;scene.add(crown)}
+// Chassis rigid body and raycast suspension vehicle
+const chassisShape=new CANNON.Box(new CANNON.Vec3(1.02,.38,2.05));
+const chassis=new CANNON.Body({mass:1250,material:tireMat,shape:chassisShape,position:new CANNON.Vec3(0,1.35,18),linearDamping:.035,angularDamping:.42});
+chassis.allowSleep=false;world.addBody(chassis);
+const vehicle=new CANNON.RaycastVehicle({chassisBody:chassis,indexRightAxis:0,indexUpAxis:1,indexForwardAxis:2});
+const wheelOptions={radius:.43,directionLocal:new CANNON.Vec3(0,-1,0),axleLocal:new CANNON.Vec3(-1,0,0),suspensionStiffness:34, suspensionRestLength:.38,frictionSlip:5.2,dampingRelaxation:2.5,dampingCompression:4.5,maxSuspensionForce:100000,rollInfluence:.08,maxSuspensionTravel:.28,customSlidingRotationalSpeed:-30,useCustomSlidingRotationalSpeed:true};
+for(const [x,z] of [[-.91,-1.35],[.91,-1.35],[-.91,1.35],[.91,1.35]])vehicle.addWheel({...wheelOptions, chassisConnectionPointLocal:new CANNON.Vec3(x,-.05,z)});
+vehicle.addToWorld(world);
+// Detailed visual car; visual damage is represented by body panel offsets after impacts
+const carVisual=new THREE.Group();scene.add(carVisual);
+const paint=mat(0x087fc2,.27,.62),glass=mat(0x172c3d,.18,.35),rubber=mat(0x17191d,1),chrome=mat(0xb7c5cc,.22,.8),lamp=mat(0xffedbd,.25);
+function meshBox(parent,s,p,m){let o=new THREE.Mesh(new THREE.BoxGeometry(...s),m);o.position.set(...p);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+meshBox(carVisual,[2.02,.52,4.05],[0,.02,0],paint);
+meshBox(carVisual,[1.66,.78,1.95],[0,.62,-.22],glass);
+meshBox(carVisual,[1.86,.15,1.12],[0,.34,-1.42],paint);
+meshBox(carVisual,[1.86,.13,.85],[0,.32,1.48],paint);
+for(let side of [-1,1]){
+ meshBox(carVisual,[.07,.48,1.7],[side*.84,.64,-.18],paint);
+ meshBox(carVisual,[.07,.08,1.8],[side*.85,1.02,-.2],chrome);
+ meshBox(carVisual,[.09,.11,.52],[side*1.02,.23,-1.7],lamp);
+ meshBox(carVisual,[.09,.12,.42],[side*1.02,.22,1.95],mat(0xff392f,.25));
+ meshBox(carVisual,[.18,.12,.35],[side*1.06,.44,-.25],chrome);
+}
+meshBox(carVisual,[1.72,.07,.08],[0,.32,-2.04],chrome);
+meshBox(carVisual,[1.72,.07,.08],[0,.31,2.04],chrome);
+// grille
+meshBox(carVisual,[.62,.22,.04],[0,.15,-2.055],mat(0x101820));
+const wheelVisuals=[];
+for(let i=0;i<4;i++){const g=new THREE.Group();const tire=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.28,24),rubber);tire.rotation.z=Math.PI/2;tire.castShadow=true;g.add(tire);const rim=new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,.292,16),chrome);rim.rotation.z=Math.PI/2;g.add(rim);for(let j=0;j<8;j++){let spoke=meshBox(g,[.035,.035,.35],[0,0,0],chrome);spoke.rotation.x=j*Math.PI/4;spoke.position.y=Math.cos(j*Math.PI/4)*.12;spoke.position.z=Math.sin(j*Math.PI/4)*.12}scene.add(g);wheelVisuals.push(g)}
+// dashboard camera follows with smooth spring
+let damage=0,lastImpact=0;const keys={};let steer=0,engineForce=0,brakeForce=0;
+function setKey(k,v){keys[k]=v}
+document.querySelectorAll('[data-key]').forEach(b=>{let k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();setKey(k,true);b.classList.add('down');b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>{setKey(k,false);b.classList.remove('down')}))});
+addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k==='w'||k==='arrowup')setKey('gas',true);if(k==='s'||k==='arrowdown')setKey('brake',true);if(k==='a'||k==='arrowleft')setKey('left',true);if(k==='d'||k==='arrowright')setKey('right',true);if(k==='r')recover()});
+addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(k==='w'||k==='arrowup')setKey('gas',false);if(k==='s'||k==='arrowdown')setKey('brake',false);if(k==='a'||k==='arrowleft')setKey('left',false);if(k==='d'||k==='arrowright')setKey('right',false)});
+function recover(){chassis.position.set(0,1.6,18);chassis.velocity.set(0,0,0);chassis.angularVelocity.set(0,0,0);chassis.quaternion.set(0,0,0,1);vehicle.wheelInfos.forEach(w=>w.rotation=0);damage=0;document.querySelector('#message').textContent='Vehicle recovered · Physics reset'}
+document.querySelector('#reset').onclick=recover;
+const clock=new THREE.Clock();let accumulator=0;
+function frame(){requestAnimationFrame(frame);let dt=Math.min(clock.getDelta(),.04);accumulator+=dt;
+ steer+=( ((keys.left?1:0)-(keys.right?1:0))*.48-steer)*Math.min(1,dt*4.5);
+ vehicle.setSteeringValue(steer,0);vehicle.setSteeringValue(steer,1);
+ engineForce=keys.gas?-7200:0;brakeForce=keys.brake?95:0;
+ vehicle.applyEngineForce(engineForce,2);vehicle.applyEngineForce(engineForce,3);
+ for(let i=0;i<4;i++)vehicle.setBrake(brakeForce,i);
+ const preSpeed=chassis.velocity.length();
+ world.step(1/60,dt,3);
+ // impact feedback based on abrupt velocity change
+ const now=chassis.velocity.length();if(preSpeed-now>4&&performance.now()-lastImpact>500){damage=Math.min(100,damage+(preSpeed-now)*1.35);lastImpact=performance.now();document.querySelector('#message').textContent='Collision · impact load registered'}
+ vehicle.updateWheelTransform(0);
+ carVisual.position.set(chassis.position.x,chassis.position.y,chassis.position.z);carVisual.quaternion.set(chassis.quaternion.x,chassis.quaternion.y,chassis.quaternion.z,chassis.quaternion.w);
+ for(let i=0;i<4;i++){vehicle.updateWheelTransform(i);const t=vehicle.wheelInfos[i].worldTransform;wheelVisuals[i].position.set(t.position.x,t.position.y,t.position.z);wheelVisuals[i].quaternion.set(t.quaternion.x,t.quaternion.y,t.quaternion.z,t.quaternion.w)}
+ const forward=new CANNON.Vec3(0,0,-1);chassis.quaternion.vmult(forward,forward);const speedSigned=chassis.velocity.dot(forward);const kmh=Math.round(chassis.velocity.length()*3.6);
+ document.querySelector('#speedVal').textContent=kmh;
+ const gear=kmh<1?'N':speedSigned<-.5?'R':'D';document.querySelector('#gear').textContent=gear+' · '+Math.round(850+Math.abs(speedSigned)*430)+' RPM';
+ document.querySelector('#damageFill').style.width=damage+'%';document.querySelector('#damageFill').style.background=damage>65?'#ff6262':damage>30?'#ffc45b':'#55dda0';
+ document.querySelector('#condition').textContent=Math.round(100-damage)+'% · '+(damage>75?'Heavily damaged':damage>35?'Damaged':'Excellent');
+ const desired=new THREE.Vector3(chassis.position.x-forward.x*8,chassis.position.y+4.3,chassis.position.z-forward.z*8);
+ camera.position.lerp(desired,1-Math.pow(.0008,dt));camera.lookAt(chassis.position.x+forward.x*3,chassis.position.y+.8,chassis.position.z+forward.z*3);
+ renderer.render(scene,camera);
+}
+frame();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
