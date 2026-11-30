@@ -1,7 +1,7 @@
-name: Build RoadCrash Android APK
+name: RoadCrash Android APK
 on:
   workflow_dispatch:
-name: Build RoadCrash Android APK
+name: RoadCrash Android APK
 
 on:
   workflow_dispatch:
